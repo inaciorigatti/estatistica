@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distribuição de Bernoulli - PNAD</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <a href="../index.html" class="nav-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      Voltar para Home
+    </a>
+
+    <header>
+      <div style="margin-bottom: 0.5rem;">
+        <span class="badge badge-info">Discreta</span>
+      </div>
+      <h2>Distribuição de Bernoulli</h2>
+      <p>Um experimento com apenas dois resultados possíveis: sucesso (1) ou fracasso (0).</p>
+    </header>
+
+    <!-- SEÇÃO 1: Função de Probabilidade -->
+    <div class="card section">
+      <h3>1 — Função de probabilidade</h3>
+      <p>Sendo X ~ Bernoulli(p), a função de probabilidade é:</p>
+      <div class="formula">P(X = x) = pˣ · (1−p)^(1−x) ,  x ∈ {0, 1}</div>
+      <p>Ou de forma explícita:</p>
+      <div class="formula">P(X = 1) = p &nbsp;&nbsp;|&nbsp;&nbsp; P(X = 0) = 1 − p</div>
+      <p style="font-size: 13px;">Domínio: x ∈ {0, 1} &nbsp;·&nbsp; Parâmetro: p ∈ (0, 1)</p>
+    </div>
+
+    <!-- SEÇÃO 2: Parâmetros -->
+    <div class="card section">
+      <h3>2 — Parâmetros</h3>
+      <p>A distribuição tem um único parâmetro: <span class="highlight">p</span>, a probabilidade de sucesso.</p>
+      <div class="param-row">
+        <label for="pSlider">p (PNAD real)</label>
+        <div class="slider-area">
+          <input type="range" id="pSlider" min="1" max="99" value="61" step="1">
+          <span id="pVal" class="val-display">6,1%</span>
+        </div>
+      </div>
+      <p style="font-size:12px;">Valor padrão = taxa de desocupação brasileira (jan-fev-mar 2026, PNAD Contínua)</p>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="pDisplay">0,061</div>
+          <div class="stat-lbl">p — prob. sucesso</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="qDisplay">0,939</div>
+          <div class="stat-lbl">1−p — prob. fracasso</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 3: Esperança e Variância -->
+    <div class="card section">
+      <h3>3 — Esperança e variância</h3>
+      <div class="formula">E[X] = p &nbsp;&nbsp;&nbsp;&nbsp; Var[X] = p · (1 − p)</div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="eDisplay">0,061</div>
+          <div class="stat-lbl">E[X] — valor esperado</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="varDisplay">0,0573</div>
+          <div class="stat-lbl">Var[X] — variância</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="sdDisplay">0,239</div>
+          <div class="stat-lbl">DP[X] — desvio padrão</div>
+        </div>
+      </div>
+      <p style="font-size:13px;">Interpretação: com p = 0,061, em média 6,1% das pessoas sorteadas estarão desocupadas. A variância é máxima quando p = 0,5.</p>
+
+      <div class="chart-container">
+        <div class="label-sm">Distribuição de probabilidade</div>
+        <canvas id="bernChart"></canvas>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 4: Aplicação Prática -->
+    <div class="card section">
+      <h3>4 — Aplicação prática</h3>
+      <p>A distribuição de Bernoulli modela qualquer evento binário — e o mercado de trabalho brasileiro oferece um exemplo direto.</p>
+      <div class="application-box">
+        <strong>Cenário (PNAD Contínua, 1º trim. 2026):</strong><br>
+        Selecione aleatoriamente uma pessoa de 14+ anos na força de trabalho brasileira.<br>
+        Defina X = 1 se ela está <em>desocupada</em>, X = 0 se está <em>ocupada</em>.<br><br>
+        Com a taxa de desocupação de <strong>6,1%</strong>:<br>
+        &nbsp;· P(X = 1) = 0,061 → pessoa desocupada<br>
+        &nbsp;· P(X = 0) = 0,939 → pessoa ocupada<br>
+        &nbsp;· E[X] = 0,061 → em 1.000 pessoas sorteadas, ~61 estarão desocupadas
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Modelos Estatísticos PNAD</p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/bernoulli.js"></script>
+</body>
+</html>

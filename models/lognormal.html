@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distribuição Log-Normal - PNAD</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <a href="../index.html" class="nav-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      Voltar para Home
+    </a>
+
+    <header>
+      <div style="margin-bottom: 0.5rem;">
+        <span class="badge badge-success">Contínua</span>
+      </div>
+      <h2>Distribuição Log-Normal</h2>
+      <p>Uma variável X é Log-Normal se ln(X) segue distribuição Normal. Modela fenômenos assimétricos à direita — como a distribuição de salários.</p>
+    </header>
+
+    <!-- SEÇÃO 1: Função de Probabilidade -->
+    <div class="card section">
+      <h3>1 — Função densidade de probabilidade</h3>
+      <div class="formula">f(x) = 1/(x·σ·√(2π)) · exp[−(ln x − μ)² / (2σ²)] ,  x > 0</div>
+      <p style="font-size: 13px;">Domínio: x ∈ (0, +∞) &nbsp;·&nbsp; Parâmetros: μ ∈ ℝ, σ > 0</p>
+      <p style="font-size: 13px;">Onde μ e σ são a média e desvio padrão de ln(X), não de X.</p>
+    </div>
+
+    <!-- SEÇÃO 2: Parâmetros -->
+    <div class="card section">
+      <h3>2 — Parâmetros</h3>
+      <p>Estimados a partir dos dados de rendimento da PNAD (jan-fev-mar 2026):</p>
+      <div class="param-row">
+        <label for="slMu">μ (média de ln X)</label>
+        <div class="slider-area">
+          <input type="range" id="slMu" min="600" max="900" value="770" step="5">
+          <span id="vMu" class="val-display">7,70</span>
+        </div>
+      </div>
+      <div class="param-row">
+        <label for="slSig">σ (DP de ln X)</label>
+        <div class="slider-area">
+          <input type="range" id="slSig" min="20" max="120" value="70" step="5">
+          <span id="vSig" class="val-display">0,70</span>
+        </div>
+      </div>
+      <p style="font-size:12px;">Valores padrão calibrados para reproduzir a mediana salarial brasileira de ~R$ 2.200 e o rendimento médio de ~R$ 3.610 (PNAD 2026).</p>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="dMu">7,70</div>
+          <div class="stat-lbl">μ — média de ln(salário)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="dSig">0,70</div>
+          <div class="stat-lbl">σ — DP de ln(salário)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="dMed">R$ 2.208</div>
+          <div class="stat-lbl">Mediana = e^μ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 3: Esperança e Variância -->
+    <div class="card section">
+      <h3>3 — Esperança e variância</h3>
+      <div class="formula">E[X] = exp(μ + σ²/2) <br> Var[X] = (exp(σ²) − 1) · exp(2μ + σ²) <br> Moda = exp(μ − σ²)</div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="eDisp">R$ 3.592</div>
+          <div class="stat-lbl">E[X] — salário médio</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="modDisp">R$ 1.073</div>
+          <div class="stat-lbl">Moda — salário mais frequente</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="sdDisp">R$ 3.024</div>
+          <div class="stat-lbl">DP[X]</div>
+        </div>
+      </div>
+      <p style="font-size:13px;" id="interpText">Moda < Mediana < Média: a cauda direita (altos salários) puxa a média para cima, deixando-a bem acima do salário recebido pela maioria.</p>
+
+      <div class="chart-container">
+        <div class="label-sm">Densidade de probabilidade f(x) — distribuição de salários</div>
+        <canvas id="lnChart"></canvas>
+      </div>
+      <div id="legend" style="display:flex;gap:16px;margin-top:6px;font-size:12px;color:var(--color-text-secondary);flex-wrap:wrap;"></div>
+    </div>
+
+    <!-- SEÇÃO 4: Aplicação Prática -->
+    <div class="card section">
+      <h3>4 — Aplicação prática</h3>
+      <p>Salários raramente seguem distribuição Normal — são assimétricos à direita. A Log-Normal captura exatamente esse comportamento.</p>
+      <div class="application-box">
+        <strong>Cenário (PNAD Contínua, jan-fev-mar 2026):</strong><br>
+        X = rendimento mensal habitual do trabalho principal (R$)<br>
+        Ajustando Log-Normal aos dados reais:<br><br>
+        &nbsp;· Moda ≈ R$ 1.073 → salário mais frequente (próximo ao mínimo)<br>
+        &nbsp;· Mediana ≈ R$ 2.208 → metade dos trabalhadores ganha menos<br>
+        &nbsp;· Média ≈ R$ 3.610 → puxada pelos altos salários (compatível com a PNAD)<br>
+        &nbsp;· DP ≈ R$ 3.024 → enorme dispersão: o desvio é quase igual à média<br><br>
+        Isso explica por que 50% dos brasileiros ganham menos que a média — a distribuição é fortemente assimétrica.
+      </div>
+      <p style="font-size:13px; margin-top: 1rem;">Também usada em: finanças (preços de ativos, modelo Black-Scholes), medicina (concentração de medicamentos no sangue), geologia (tamanho de partículas).</p>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Modelos Estatísticos PNAD</p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/lognormal.js"></script>
+</body>
+</html>

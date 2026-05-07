@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distribuição Geométrica - PNAD</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <a href="../index.html" class="nav-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      Voltar para Home
+    </a>
+
+    <header>
+      <div style="margin-bottom: 0.5rem;">
+        <span class="badge badge-info">Discreta</span>
+      </div>
+      <h2>Distribuição Geométrica</h2>
+      <p>Modela o número de tentativas até obter o primeiro sucesso em experimentos de Bernoulli independentes.</p>
+    </header>
+
+    <!-- SEÇÃO 1: Função de Probabilidade -->
+    <div class="card section">
+      <h3>1 — Função de probabilidade</h3>
+      <p>Sendo X ~ Geométrica(p), a função de probabilidade é:</p>
+      <div class="formula">P(X = k) = (1−p)^(k−1) · p ,  k = 1, 2, 3, ...</div>
+      <p>Interpreta-se: k − 1 fracassos consecutivos, seguidos de 1 sucesso.</p>
+      <p style="font-size: 13px;">Domínio: k ∈ {1, 2, 3, ...} &nbsp;·&nbsp; Parâmetro: p ∈ (0, 1)</p>
+    </div>
+
+    <!-- SEÇÃO 2: Parâmetros -->
+    <div class="card section">
+      <h3>2 — Parâmetros</h3>
+      <p>Um único parâmetro: <span class="highlight">p</span>, a probabilidade de sucesso em cada tentativa.</p>
+      <div class="param-row">
+        <label for="pSlider">p (PNAD real)</label>
+        <div class="slider-area">
+          <input type="range" id="pSlider" min="1" max="99" value="61" step="1">
+          <span id="pVal" class="val-display">6,1%</span>
+        </div>
+      </div>
+      <p style="font-size:12px;">Valor padrão = taxa de desocupação (PNAD Contínua, jan-fev-mar 2026)</p>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="pDisp">0,061</div>
+          <div class="stat-lbl">p — prob. de sucesso</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="qDisp">0,939</div>
+          <div class="stat-lbl">1−p — prob. de fracasso</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 3: Esperança e Variância -->
+    <div class="card section">
+      <h3>3 — Esperança e variância</h3>
+      <div class="formula">E[X] = 1/p &nbsp;&nbsp;&nbsp;&nbsp; Var[X] = (1−p) / p²</div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="eDisp">16,4</div>
+          <div class="stat-lbl">E[X] — tentativas esperadas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="varDisp">252,5</div>
+          <div class="stat-lbl">Var[X]</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="sdDisp">15,9</div>
+          <div class="stat-lbl">DP[X]</div>
+        </div>
+      </div>
+      <p style="font-size:13px;">Com p = 0,061: são necessárias em média <strong id="eText">16,4</strong> pessoas entrevistadas para encontrar a primeira desocupada.</p>
+
+      <div class="chart-container">
+        <div class="label-sm">P(X = k) para os primeiros 20 valores de k</div>
+        <canvas id="geoChart"></canvas>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 4: Aplicação Prática -->
+    <div class="card section">
+      <h3>4 — Aplicação prática</h3>
+      <p>A distribuição geométrica responde: "Quantas pessoas precisamos entrevistar até encontrar a primeira desocupada?"</p>
+      <div class="application-box">
+        <strong>Cenário (PNAD Contínua, 1º trim. 2026):</strong><br>
+        Um pesquisador entrevista pessoas da força de trabalho uma por vez.<br>
+        X = número de entrevistas até encontrar a 1ª pessoa desocupada.<br><br>
+        Com p = 0,061 (taxa de desocupação):<br>
+        &nbsp;· P(X = 1) = 0,061 → a 1ª pessoa já está desocupada<br>
+        &nbsp;· P(X = 2) = 0,939 × 0,061 ≈ 0,057 → ocupada, depois desocupada<br>
+        &nbsp;· P(X = 10) = 0,939⁹ × 0,061 ≈ 0,034<br>
+        &nbsp;· E[X] ≈ 16,4 → em média, a 17ª entrevistada é a primeira desocupada<br><br>
+        <strong>Propriedade da ausência de memória:</strong> independentemente de quantas pessoas já foram entrevistadas sem sucesso, a probabilidade da próxima ser desocupada continua sendo 6,1%.
+      </div>
+      <p style="font-size:13px; margin-top: 1rem;">Área de aplicação: controle de qualidade industrial (peças até encontrar a 1ª defeituosa), epidemiologia (exames até o 1º caso positivo), finanças (dias até o 1º prejuízo).</p>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Modelos Estatísticos PNAD</p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/geometrica.js"></script>
+</body>
+</html>

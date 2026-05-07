@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelos de Probabilidade PNAD</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Modelos de Probabilidade PNAD</h1>
+      <p>Exploração interativa de distribuições estatísticas aplicadas aos dados da PNAD Contínua (2026).</p>
+    </header>
+
+    <div class="home-grid">
+      <!-- Bernoulli -->
+      <a href="models/bernoulli.html" class="model-card">
+        <span class="model-type type-discreta">Discreta</span>
+        <h3>Bernoulli</h3>
+        <p>Modelagem de eventos binários (sucesso/fracasso), como a condição de ocupação de um indivíduo.</p>
+      </a>
+
+      <!-- Geométrica -->
+      <a href="models/geometrica.html" class="model-card">
+        <span class="model-type type-discreta">Discreta</span>
+        <h3>Geométrica</h3>
+        <p>Número de tentativas até o primeiro sucesso. Quantas entrevistas até encontrar um desempregado?</p>
+      </a>
+
+      <!-- Hipergeométrica -->
+      <a href="models/hipergeometrica.html" class="model-card">
+        <span class="model-type type-discreta">Discreta</span>
+        <h3>Hipergeométrica</h3>
+        <p>Sorteios sem reposição de populações finitas. Amostragem de trabalhadores com carteira.</p>
+      </a>
+
+      <!-- Exponencial -->
+      <a href="models/exponencial.html" class="model-card">
+        <span class="model-type type-continua">Contínua</span>
+        <h3>Exponencial</h3>
+        <p>Tempo entre eventos ou duração de estados. Modela a duração do desemprego no Brasil.</p>
+      </a>
+
+      <!-- Log-Normal -->
+      <a href="models/lognormal.html" class="model-card">
+        <span class="model-type type-continua">Contínua</span>
+        <h3>Log-Normal</h3>
+        <p>Fenômenos com forte assimetria à direita. A distribuição clássica dos rendimentos do trabalho.</p>
+      </a>
+
+      <!-- Uniforme -->
+      <a href="models/uniforme.html" class="model-card">
+        <span class="model-type type-continua">Contínua</span>
+        <h3>Uniforme</h3>
+        <p>Incerteza total dentro de limites conhecidos. Faixas salariais de categorias ocupacionais.</p>
+      </a>
+    </div>
+
+    <footer>
+      <p>2026 - Estatística UNIVALI</p>
+    </footer>
+  </div>
+</body>
+</html>

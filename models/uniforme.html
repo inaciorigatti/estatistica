@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distribuição Uniforme Contínua - PNAD</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <a href="../index.html" class="nav-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      Voltar para Home
+    </a>
+
+    <header>
+      <div style="margin-bottom: 0.5rem;">
+        <span class="badge badge-success">Contínua</span>
+      </div>
+      <h2>Distribuição Uniforme Contínua</h2>
+      <p>Todo valor dentro de um intervalo [a, b] tem a mesma probabilidade de ocorrer. É a distribuição da "total incerteza dentro de limites conhecidos".</p>
+    </header>
+
+    <!-- SEÇÃO 1: Função de Probabilidade -->
+    <div class="card section">
+      <h3>1 — Função densidade de probabilidade</h3>
+      <p>Sendo X ~ Uniforme(a, b):</p>
+      <div class="formula">f(x) = 1/(b − a) ,   a ≤ x ≤ b <br> f(x) = 0 ,          caso contrário <br> F(x) = (x − a)/(b − a)   (FDA)</div>
+      <p style="font-size: 13px;">Domínio: x ∈ [a, b] &nbsp;·&nbsp; Parâmetros: a &lt; b, ambos reais</p>
+    </div>
+
+    <!-- SEÇÃO 2: Parâmetros -->
+    <div class="card section">
+      <h3>2 — Parâmetros</h3>
+      <p>Dois parâmetros definem a faixa salarial de um grupo ocupacional da PNAD:</p>
+      <div class="param-row">
+        <label for="slA">a — salário mínimo (R$)</label>
+        <div class="slider-area">
+          <input type="range" id="slA" min="1000" max="5000" value="1412" step="50">
+          <span id="vA" class="val-display">R$ 1.412</span>
+        </div>
+      </div>
+      <div class="param-row">
+        <label for="slB">b — salário máximo (R$)</label>
+        <div class="slider-area">
+          <input type="range" id="slB" min="2000" max="12000" value="5559" step="50">
+          <span id="vB" class="val-display">R$ 5.559</span>
+        </div>
+      </div>
+      <p style="font-size:12px;">Valores padrão: faixa entre o rendimento médio de trabalhadores domésticos (R$ 1.412) e servidores públicos (R$ 5.559) — dados PNAD jan-fev-mar 2026.</p>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="dA">R$ 1.412</div>
+          <div class="stat-lbl">a — limite inferior</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="dB">R$ 5.559</div>
+          <div class="stat-lbl">b — limite superior</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="dAmp">R$ 4.147</div>
+          <div class="stat-lbl">b − a — amplitude</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 3: Esperança e Variância -->
+    <div class="card section">
+      <h3>3 — Esperança e variância</h3>
+      <div class="formula">E[X]   = (a + b) / 2 &nbsp;&nbsp;&nbsp;&nbsp; Var[X] = (b − a)² / 12</div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="eDisp">R$ 3.486</div>
+          <div class="stat-lbl">E[X] — salário médio esperado</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="varDisp">1.432.127</div>
+          <div class="stat-lbl">Var[X]</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="sdDisp">R$ 1.197</div>
+          <div class="stat-lbl">DP[X]</div>
+        </div>
+      </div>
+      <p style="font-size:13px;" id="interpText">O salário médio esperado é exatamente o ponto médio da faixa. A variância depende apenas da amplitude — quanto maior a faixa, maior a incerteza.</p>
+
+      <div class="chart-container">
+        <div class="label-sm">Densidade f(x) e probabilidade de estar em uma subfaixa</div>
+        <canvas id="unifChart"></canvas>
+      </div>
+
+      <div style="margin-top: 1.5rem;">
+        <div class="param-row">
+          <label for="slT">Calcular P(X ≤ t)</label>
+          <div class="slider-area">
+            <input type="range" id="slT" min="0" max="100" value="50" step="1">
+            <span id="vT" class="val-display">R$ 3.486</span>
+          </div>
+        </div>
+        <p style="font-size:13px;" id="probText">P(salário ≤ R$ 3.486) = 0,500 → 50% dos valores estão abaixo da média.</p>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 4: Aplicação Prática -->
+    <div class="card section">
+      <h3>4 — Aplicação prática</h3>
+      <p>A Uniforme é usada quando sabemos os limites de uma variável, mas não temos informação sobre qual valor dentro do intervalo é mais provável.</p>
+      <div class="application-box">
+        <strong>Cenário (PNAD Contínua, jan-fev-mar 2026):</strong><br>
+        Um auditor fiscal sorteia aleatoriamente um trabalhador de uma categoria salarial sem informações adicionais — apenas que seu salário está entre R$ 1.412 e R$ 5.559.<br><br>
+        Supondo Uniforme(1412, 5559):<br>
+        &nbsp;· E[X] = R$ 3.486 → melhor estimativa sem informação adicional<br>
+        &nbsp;· P(X ≤ 2.200) ≈ 19% → probabilidade de ser um salário baixo<br>
+        &nbsp;· P(2.200 ≤ X ≤ 4.000) ≈ 43% → faixa intermediária<br>
+        &nbsp;· f(x) = 1/4.147 ≈ 0,000241 → densidade constante em toda a faixa
+      </div>
+      <p style="font-size:13px; margin-top: 1rem;">A Uniforme também é fundamental em simulação (geração de números aleatórios), criptografia, e como base para transformar variáveis via método da inversa da FDA.</p>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Modelos Estatísticos PNAD</p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/uniforme.js"></script>
+</body>
+</html>

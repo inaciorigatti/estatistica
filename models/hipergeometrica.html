@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distribuição Hipergeométrica - PNAD</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <a href="../index.html" class="nav-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      Voltar para Home
+    </a>
+
+    <header>
+      <div style="margin-bottom: 0.5rem;">
+        <span class="badge badge-info">Discreta</span>
+      </div>
+      <h2>Distribuição Hipergeométrica</h2>
+      <p>Modela o número de sucessos em n sorteios <em>sem reposição</em> de uma população finita com K elementos de interesse.</p>
+    </header>
+
+    <!-- SEÇÃO 1: Função de Probabilidade -->
+    <div class="card section">
+      <h3>1 — Função de probabilidade</h3>
+      <p>Sendo X ~ Hipergeométrica(N, K, n):</p>
+      <div class="formula">P(X = k) = C(K, k) · C(N−K, n−k) / C(N, n)</div>
+      <p>Onde C(a,b) é o coeficiente binomial "a escolhe b".</p>
+      <p style="font-size: 13px;">Domínio: max(0, n+K−N) ≤ k ≤ min(n, K)</p>
+    </div>
+
+    <!-- SEÇÃO 2: Parâmetros -->
+    <div class="card section">
+      <h3>2 — Parâmetros</h3>
+      <p>Três parâmetros, todos com interpretação direta nos dados da PNAD:</p>
+      <div class="param-row">
+        <label for="slN">N — população total</label>
+        <div class="slider-area">
+          <input type="range" id="slN" min="20" max="200" value="102" step="1">
+          <span id="vN" class="val-display">102</span>
+        </div>
+      </div>
+      <div class="param-row">
+        <label for="slK">K — trab. c/ carteira</label>
+        <div class="slider-area">
+          <input type="range" id="slK" min="5" max="100" value="39" step="1">
+          <span id="vK" class="val-display">39</span>
+        </div>
+      </div>
+      <div class="param-row">
+        <label for="slN2">n — amostra sorteada</label>
+        <div class="slider-area">
+          <input type="range" id="slN2" min="2" max="30" value="10" step="1">
+          <span id="vN2" class="val-display">10</span>
+        </div>
+      </div>
+      <p style="font-size:12px;">Valores padrão baseados nos dados da PNAD (jan-fev-mar 2026), escalados para facilitar o exemplo: ~102 mi ocupados, ~39 mi com carteira assinada.</p>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="dN">102</div>
+          <div class="stat-lbl">N — tamanho da população</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="dK">39</div>
+          <div class="stat-lbl">K — sucessos na população</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="dN2">10</div>
+          <div class="stat-lbl">n — tamanho da amostra</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 3: Esperança e Variância -->
+    <div class="card section">
+      <h3>3 — Esperança e variância</h3>
+      <div class="formula">E[X] = n · K/N <br> Var[X] = n · (K/N) · (1−K/N) · (N−n)/(N−1)</div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="eDisp">3,82</div>
+          <div class="stat-lbl">E[X]</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="varDisp">2,10</div>
+          <div class="stat-lbl">Var[X]</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="sdDisp">1,45</div>
+          <div class="stat-lbl">DP[X]</div>
+        </div>
+      </div>
+      <p style="font-size:13px;" id="interpText">Em 10 trabalhadores sorteados, esperamos em média 3,82 com carteira assinada. O fator (N−n)/(N−1) é a correção por população finita — reduz a variância em relação à Binomial.</p>
+
+      <div class="chart-container">
+        <div class="label-sm">Distribuição de probabilidade P(X = k)</div>
+        <canvas id="hgChart"></canvas>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 4: Aplicação Prática -->
+    <div class="card section">
+      <h3>4 — Aplicação prática</h3>
+      <p>A diferença crucial em relação à Binomial: o sorteio é <em>sem reposição</em>, o que muda as probabilidades a cada tentativa.</p>
+      <div class="application-box">
+        <strong>Cenário (PNAD Contínua, jan-fev-mar 2026):</strong><br>
+        População de 102 mi de ocupados, dos quais 39 mi possuem carteira assinada e 13 mi são informais no setor privado.<br>
+        Sorteamos 10 trabalhadores sem reposição.<br>
+        X = número de trabalhadores com carteira entre os 10 sorteados.<br><br>
+        &nbsp;· E[X] ≈ 3,82 → esperamos ~4 trabalhadores formais<br>
+        &nbsp;· Var[X] ≈ 2,10 → com desvio padrão de ~1,45<br>
+        &nbsp;· A probabilidade de sortear exatamente k formais varia conforme os parâmetros acima
+      </div>
+      <p style="font-size:13px; margin-top: 1rem;">Áreas de uso: auditoria fiscal (amostras de notas fiscais), controle de lotes industriais (peças defeituosas num lote), epidemiologia (casos positivos em amostra sem reposição).</p>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Modelos Estatísticos PNAD</p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/hipergeometrica.js"></script>
+</body>
+</html>
